@@ -1,0 +1,14 @@
+formal-conjectures 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+mathlib 0df444a360eaa60ab8c11dca51a86af692955474
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+faa0d8b509f590f294ee97e077774e4f1901097e0ac57b05ff6249eb8648a629  OMAReductions/R_Erdos470_erdos_470_parts_ii_R3.lean
+f027865978de6e46fbfb031d937910a4321742a766e8740eda457e51ddf5c6e4  OfficialPrimitiveCriterion.lean
+555f3a2e18621a66c7afb0e3b93c4cd7eb06d627d8181d44dafcd26c61dcbe03  ../WeirdBridge.lean
+8a996eba0d8b7c854331c701988adf16b296f04dc36f6bda2a54affae1aeb5d0  AffineDyadicPair.lean
+OfficialPrimitiveCriterion.lean:7:0: warning: This file has no module docstring (`/-! ... -/`). Add one after the imports to document the file.
+
+Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+'Erdos470.AffineDyadicPair.primitive_of_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos470.AffineDyadicPair.primitive_iff_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos470.AffineDyadicPair.infinite_of_unbounded_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit code 0

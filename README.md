@@ -50,3 +50,11 @@ lake env bash /absolute/path/to/check_signed_steps_lean.sh
 ~~~
 
 The Lean files establish the signed quotient bound, its consequence for the native weird-number predicate, and divisibility by the slope plus one. The small-step classification uses the Python certificate. The counting estimates have written proofs. [Lean build receipt](signed-steps-lean-receipt.txt)
+
+## What happens along bounded chains from 884?
+
+Write the relative deficiency of a deficient core $m$ in lowest terms as $(2m-\sigma(m))/(2m)=D/K$. Starting at 884, allowing prime multiplication while keeping $D$ nonincreasing gives exactly eleven cores, with maximum depth five. Allowing $D\le160$ at every step gives at most 6,949 genuine cores, with maximum depth twelve. The larger computation uses a necessary primality filter, so its state count is an upper bound. [Proof and definition of each search](884-reduced-deficiency-chains.md) · [Exact eleven-core check](check_884_deficiency_descent.py) · [Bounded-prefix check](check_884_bounded_chains.py)
+
+## A conditional route through two primes
+
+For $k\ge4$ and $d=2^k$, the number $d(3d-1)(6d-11)$ is primitive weird precisely when $3d-1$ and $6d-11$ are both prime. The forward construction and its converse are formalized in Lean. Infinitude would follow if the two expressions were simultaneously prime for unboundedly many $k$. The signed-step analysis also gives algebraic restrictions for bounded shifts and a construction of consecutive exponents excluding bounded steps. [Lean proof, upstream credits and reproduction](affine-pair/README.md) · [Signed-step arguments](bounded-signed-steps.md) · [Exact checks](check_bounded_signed_steps.py)
