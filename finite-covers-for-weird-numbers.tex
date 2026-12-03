@@ -1,0 +1,519 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{amsmath,amssymb,booktabs,microtype}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue]{hyperref}
+\setlength{\textwidth}{151mm}
+\setlength{\oddsidemargin}{4mm}
+\setlength{\textheight}{229mm}
+\setlength{\topmargin}{-12mm}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newenvironment{proof}{\par\smallskip\noindent\textit{Proof.}\ }%
+ {\unskip\nobreak\hfill\(\square\)\par\smallskip}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\D}{\mathcal D}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\Div}{\operatorname{Div}}
+\title{\bfseries Finite divisibility covers for weird numbers\\
+above a fixed abundancy index}
+\author{Research manuscript for independent verification}
+\date{3 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For every \(\varepsilon>0\) there is a finite set \(F_\varepsilon\) of
+primitive weird numbers such that every weird \(n\) with
+\(\sigma(n)/n>2+\varepsilon\) is divisible by a member of
+\(F_\varepsilon\). We prove this by adjoining arbitrary sufficiently
+rough factors to a fixed deficient integer and constructing a sum of
+distinct reciprocal divisors. The Fourier estimate used in the
+construction treats the full auxiliary modulus. An effective version
+gives \(\sigma(n)/n-2\ll\log\log\log y/\log\log y\) when \(y\) is
+the least odd prime factor of a weird number. Whether there are
+infinitely many primitive weird numbers remains open.
+\end{abstract}
+
+\section{Introduction}
+
+Write \(h(n)=\sigma(n)/n\) for the abundancy index. An integer is
+\emph{semiperfect}, or pseudoperfect, if it is the sum of distinct
+proper positive divisors. It is \emph{weird} if \(h(n)>2\) and it is
+not semiperfect. A weird number is \emph{primitive} if it has no
+proper weird divisor. Every weird number has a primitive weird divisor.
+Moreover, every proper divisor of a primitive weird number is
+deficient: a perfect divisor is semiperfect, and a multiple of a
+semiperfect number is semiperfect.
+
+Benkoski and Erd\H{o}s proved that the weird multiples of each weird
+number form a set of positive density. They also asked whether
+infinitely many primitive weird numbers exist
+\cite[pp.~621--622]{BE}. This is part~(ii) of Erd\H{o}s
+Problem~470 \cite{E470}. Our result identifies a finite cover under
+divisibility for every portion of the weird numbers separated from the
+index \(2\).
+
+\begin{theorem}\label{thm:cover}
+For every \(\varepsilon>0\) there is a finite set \(F_\varepsilon\)
+of primitive weird numbers such that
+\[
+ n\text{ weird},\quad h(n)>2+\varepsilon
+ \quad\Longrightarrow\quad f\mid n\text{ for some } f\in F_\varepsilon .
+\]
+\end{theorem}
+
+For comparison, the abundancy indices of any unbounded sequence of
+primitive weird numbers tend to \(2\) by an elementary argument.
+Indeed, if \(p^a\parallel n\) then
+\[
+ h(n/p)=h(n)\bigl(1-1/\sigma(p^a)\bigr).
+\]
+For primitive weird \(n\) the left side is below \(2\). The largest
+exact prime power in \(n\) tends to infinity with \(n\), since all
+integers whose exact prime powers are at most \(B\) divide
+\(\lcm(1,\ldots,\lfloor B\rfloor)\). Theorem~\ref{thm:cover} controls
+the indices of arbitrary weird multiples, which may exceed the index
+of their primitive divisor.
+
+Let \(P^-(N)\) be the least prime factor of \(N\), with
+\(P^-(1)=\infty\). The arithmetic step in the proof is the following.
+
+\begin{theorem}\label{thm:rough}
+Let \(b\ge1\) be fixed and deficient. For every \(\varepsilon>0\)
+there exists \(L(b,\varepsilon)\) such that if \(P^-(N)>L(b,\varepsilon)\)
+and \(h(bN)>2+\varepsilon\), then \(bN\) is semiperfect.
+\end{theorem}
+
+The case \(b=1\) is Larsen's rough-number theorem \cite[Theorem~1]{L}.
+Our proof follows his use of dyadic prime blocks, a greedy
+approximation across separated groups of blocks, and a rational-target
+Fourier estimate. We prove the required Fourier estimate in
+Section~\ref{sec:fourier}. Its auxiliary denominators are the full
+divisor set of a modulus whose prime-power components are small.
+Appendix~\ref{sec:example} checks the scope of this condition against
+the more general formulation in \cite[Theorem~4]{L}.
+
+\section{A Fourier estimate for reciprocal divisors}\label{sec:fourier}
+
+For a finite set \(D\) of positive integers write \(w(D)=\sum_{d\in
+D}1/d\), and put \(\|t\|=\dist(t,\Z)\).
+
+\begin{lemma}\label{lem:circle}
+Fix \(0<c\le1\). Let \(y=y_1<\cdots<y_s\) be powers of two, with
+\[
+ y_{i+1}^8\le\exp(y_i/\log^2 y_i)\qquad(1\le i<s).
+\]
+For every \(i\) choose a set \(Q_i\) of at least \(y_i/\log^2 y_i\)
+primes in \([y_i,2y_i)\). Let \(P\) be coprime to all these primes
+and assume that every exact prime power in \(P\) is at most \(y\).
+Put
+\[
+ M=\prod_i\prod_{q\in Q_i}q,\quad m=PM,\qquad
+ D=\{a u:a\mid P,\ u\mid M,\ u>1\},\quad W=w(D).
+\]
+Suppose \(0<r\le1\), \(mr\in\Z\), and
+\begin{equation}\label{eq:alpha}
+ 1+c\le W/r\le\log^{1+c} y .
+\end{equation}
+For \(y\) sufficiently large in terms of \(c\), some nonempty
+\(D'\subseteq D\) satisfies \(w(D')\equiv r\pmod1\).
+If \(W<1+r\) then \(w(D')=r\).
+\end{lemma}
+
+\begin{proof}
+Select each \(d\in D\) independently with probability \(\tau=r/W\).
+Let \(V\) be the reciprocal sum of the chosen set. Since
+\(\mathbb E V=r\) and \(mV,mr\in\Z\), character orthogonality gives
+\begin{equation}\label{eq:fourier}
+ m\Pr(V\equiv r\bmod1)
+ =\sum_{-m/2<h\le m/2} f(h),\qquad
+ f(h)=\mathbb E\exp(2\pi i h(V-r)).
+\end{equation}
+All frequency sums are over integers. Independence and the identity
+\(\left|1-\tau+\tau e^{2\pi i t}\right|^2
+=1-4\tau(1-\tau)\sin^2(\pi t)\) imply
+\begin{equation}\label{eq:decay}
+ |f(h)|\le\exp\{-8\tau(1-\tau)S(h)\},\qquad
+ S(h)=\sum_{d\in D}\|h/d\|^2 .
+\end{equation}
+By \eqref{eq:alpha}, the coefficient satisfies
+\(\tau(1-\tau)\ge c/((1+c)\log^{1+c}y)\).
+
+For \(|h|\le y^{3/5}\), center each Bernoulli factor separately.
+Taylor's formula gives real part \(1+O((h/d)^2)\) and imaginary part
+\(O(|h/d|^3)\), uniformly in \(\tau\). The linear term vanishes by
+centering. Every denominator is at least \(y\), and
+\[
+ \sum_{d\in D}d^{-3}
+ \le\zeta(3)\biggl(\prod_{q\mid M}(1+q^{-3})-1\biggr)\ll y^{-2}.
+\]
+Thus the total of the absolute arguments of the factors is
+\(O(y^{-1/5})\). In particular \(\Re f(h)>0\) throughout this range
+for large \(y\), while \(f(0)=1\).
+
+For \(y^{3/5}<|h|\le y/2\), each prime \(q\in Q_1\) contributes
+\(\|h/q\|^2\ge h^2/(4y^2)\); hence \(S(h)\gg y^{1/5}/\log^2y\).
+For \(y/2\le |h|\le2y^8\), at most \(O(y^{2/3})\) first-block primes
+are within distance \(y^{2/3}\) of dividing \(h\), in the sense that
+\(\dist(h,q\Z)\le y^{2/3}\). Indeed, for each integer
+\(|t|\le y^{2/3}\), the nonzero integer \(h+t\) has at most nine
+prime divisors at least \(y\) when \(y\) is large. All remaining
+first-block primes give
+\(S(h)\gg y^{1/3}/\log^2 y\). By \eqref{eq:decay} the total absolute
+contribution of these two ranges is \(o_c(1)\).
+
+For the high frequencies fix a scale \(z=y_i\) and put
+\(R_i=P\prod_{j\le i}\prod_{q\in Q_j}q\). We claim
+\begin{equation}\label{eq:fullmod}
+ S(h)\le z^5\quad\Longrightarrow\quad
+ \dist(h,R_i\Z)\le z^8 .
+\end{equation}
+Call a ten-element subset of \(Q_i\) bad if its product \(t\)
+satisfies \(\dist(h,t\Z)>z^8\). Such \(t\) contributes more than
+\(2^{-20}z^{-4}\) to \(S(h)\). Distinct ten-element subsets give
+distinct denominators. Under the premise of \eqref{eq:fullmod}
+there are at most \(O(z^9)\) bad subsets. With \(k=|Q_i|\ge
+z/\log^2z\), this is \(o(\binom{k}{10})\). Count incidences between
+nine-element subsets and their ten-element extensions. There is a
+fixed nine-element subset with product \(v_0\) for which at least
+\(k/2\) individual primes \(q\) give a good extension \(v_0q\).
+Each such product has a multiple in \([h-z^8,h+z^8]\). The interval
+contains at most one multiple of \(v_0\), since \(v_0\ge z^9>2z^8\).
+The same integer \(H\) therefore satisfies \(|h-H|\le z^8\) and is
+divisible by at least \(k/2\) primes of \(Q_i\).
+
+Take \(u\) equal to any exact prime power in \(P\), or any prime in
+a block \(Q_j\) with \(j\le i\). Then \(u\le2z\). Suppose
+\(u\nmid H\). Form \(v\) from nine distinct primes of \(Q_i\) dividing
+\(H\), excluding the prime underlying \(u\). The distinct denominators
+\(uv\) all belong to \(D\). Since \(H/v\) is an integer not divisible
+by \(u\),
+\[
+ \|h/(uv)\|\ge\frac1u-\frac{|h-H|}{uv}
+ \ge\frac{1-1/z}{u}\ge\frac1{4z}.
+\]
+These \(\gg k^9\) choices alone give \(S(h)\gg z^7/\log^{18}z>z^5\),
+a contradiction. Thus \(R_i\mid H\), which proves \eqref{eq:fullmod}.
+
+It follows that \(S(h)>z^5\) for
+\(2z^8\le |h|\le R_i/2\). Every exact prime power in \(P\) is
+at most \(y\), so \(\log P\le y\log y\). The selected primes through
+block \(i\) are distinct and below \(2z\); hence
+\(\log R_i=O(z\log z)\). By \eqref{eq:decay}, the sum of
+\(|f(h)|\) in this band is at most \(\exp(-z^4)\) for large \(y\)
+in terms of \(c\). Since
+\[
+ R_i\ge z^{z/\log^2 z},\qquad
+ R_i/2\ge 2\exp(z/\log^2z)\ge 2y_{i+1}^8\quad(i<s),
+\]
+the bands overlap and reach \(R_s/2=m/2\). Their total contribution
+is \(o_c(1)\), uniformly in \(s\), since consecutive scales at least
+double.
+
+Taking real parts in \eqref{eq:fourier} gives probability at least
+\((1-o_c(1))/m\). If \(r=1\), the probability of the empty subset
+is at most \(\exp(-\tau|D|)=o(1/m)\): here
+\(|D|\ge2^{|Q_s|}-1\), \(\log m\ll y_s\log y_s\), and
+\(\tau\ge\log^{-1-c}y\). For \(r<1\) the empty subset cannot satisfy
+the congruence. In either case there is a nonempty solution, and if
+\(W<1+r\) its positive weight must equal \(r\).
+\end{proof}
+
+\section{Adjoining rough factors to a deficient integer}\label{sec:rough}
+
+For a finite denominator set \(\mathcal A\subseteq\Div(n)\setminus
+\{1\}\), the equality \(w(\mathcal A)=1\) is equivalent to
+\(\sum_{d\in\mathcal A}n/d=n\). Thus such a set certifies
+semiperfection of \(n\).
+
+\noindent\textit{Proof of Theorem~\ref{thm:rough}.}
+Assume \(0<\varepsilon\le1/4\), put \(c=\varepsilon/1000\), and
+let \(L\) be sufficiently large. In particular the prime factors of
+\(b\) are at most \(L\). Replacing \(N\) by its radical decreases
+\(h(N)\) by a factor at most
+\(\prod_{p>L}(1-p^{-2})^{-1}=1+O(1/L)\). Multiply distinct primes
+of this radical until the first product \(N_0\) with
+\(h(bN_0)>2+\varepsilon/2\). Each step raises the index by a factor
+at most \(1+1/L\), so \(h(bN_0)<3\).
+
+\smallskip\noindent\textit{Prime blocks.}
+Sort the prime factors of \(N_0\) into dyadic intervals \([x,2x)\).
+Keep the intervals with at least \(x/\log^2x\) selected primes. The
+discarded primes have total reciprocal sum \(O(1/\log L)\), by
+summing \(1/\log^2 x\) over dyadic \(x>L/2\). The product \(N'\) of
+all retained primes therefore satisfies
+\begin{equation}\label{eq:retained}
+ 2+\varepsilon/3<h(bN')<3.
+\end{equation}
+Attach to each retained scale \(x\) the interval
+\[
+ J_x=[x^8,\exp(x/\log^2 x)].
+\]
+The connected components of the union of these intervals partition
+the scales into successive groups. Since both endpoints increase with
+\(x\), consecutive \(J_x\)'s within the same component overlap. For
+component \(j\) let \(N_j\) be its prime product, \(y_j\) its first
+scale, and put
+\[
+ P_j=b\prod_{\ell<j}N_\ell,\qquad
+ \D_j=\{a u:a\mid P_j,\ 1<u\mid N_j\},\qquad W_j=w(\D_j).
+\]
+The disjoint \(\D_j\) contain precisely the divisors of \(bN'\)
+outside \(\Div(b)\). Every element of \(\D_j\) is at least \(y_j\).
+Its first prime block gives \(W_j\ge1/(2\log^2 y_j)\).
+
+\smallskip\noindent\textit{Choosing denominators from earlier components.}
+Start with \(A=\Div(b)\setminus\{1\}\) and
+\(R=1-w(A)=R_0=2-h(b)\in(0,1]\). By \eqref{eq:retained},
+\(\sum_jW_j>R_0+\varepsilon/3\). Stop at the first component with
+\(W_j\ge(1+10c)R\). At each earlier component reserve one denominator
+of \(\D_j\) from each of the occupied intervals
+\([2^k y_j,2^{k+1}y_j)\), \(k\ge0\). Their total weight is at most
+\(2/y_j\le cW_j<R\) for large \(L\). Extend them to a maximal
+subset of \(\D_j\) of weight strictly less than \(R\). Adjoin this
+subset to \(A\) and subtract its weight from \(R\).
+
+If any entry was left unused, maximality gives a new residual
+\(R'\le1/y_j<2cR\), since every unused summand is at least \(R'\).
+The unused weight at this step is at most
+\(W_j-(R-R')\le12cR\). If every entry was used, there is no loss.
+The sum of the incoming residuals over all steps with a loss is at
+most \(R_0/(1-2c)\), since all residuals decrease. If no component
+met the stopping condition, the total unused weight would consequently
+be at most \(12c/(1-2c)<\varepsilon/3\), while the total chosen
+weight is less than \(R_0\). This contradicts \eqref{eq:retained}.
+
+Within the stopping component take the shortest initial sequence of
+blocks whose prime product \(M\) satisfies
+\[
+ D=\{a u:a\mid P_j,\ 1<u\mid M\},\qquad
+ W=w(D)\ge (1+10c)R.
+\]
+A dyadic block increases the prefix weight by at most
+\(3(\prod_{x\le p<2x}(1+1/p)-1)=O(1/\log x)\); here the elementary
+Chebyshev upper bound for primes suffices. Thus
+\begin{equation}\label{eq:nowrap}
+ (1+10c)R\le W<R+1/2 .
+\end{equation}
+
+\smallskip\noindent\textit{Controlling the rational target.}
+When \(W/R\le2/c\), keep \(A'=A\) and \(R'=R\). Otherwise use
+\(R\ge1/P_j\), since \(R>0\) has denominator dividing \(P_j\).
+Put \(X=2/(cW)>1\). Then \(X<1/R\le P_j\). Let \(P_*\) be the
+larger of \(2\) and the largest prime factor of \(P_j\), with the
+latter taken to be \(1\) if \(P_j=1\). A chain from 1 to \(P_j\)
+formed by multiplying its prime factors one at a time contains a
+divisor \(d'\in[X,P_*X]\). If \(d'\mid b\), take \(d=d'\in A\).
+Otherwise \(d'\) belongs to an earlier component and the reserved
+denominator in its dyadic interval belongs to \(A\). That choice of
+\(d\) satisfies \(d'/2\le d\le2d'\). In either case
+\[
+ \frac{cW}{4P_*}\le\frac1d\le cW .
+\]
+Remove \(d\) from \(A\); the resulting set \(A'\) has residual
+\(R'=R+1/d\in(0,1]\), with \(cW/(4P_*)\le R'<3cW/2\).
+Combining both choices gives
+\begin{equation}\label{eq:ratio}
+ 1+c\le W/R'\le\max(2/c,4P_*/c).
+\end{equation}
+
+In the first component \(P_*\le\max(2,b)\). In any later component
+the final scale \(z\) of the previous component satisfies
+\(\exp(z/\log^2 z)<y_j^8\). Consequently
+\[
+ z\ll\log y_j(\log\log y_j)^2,\qquad
+ P_*\le\max(2,b,2z).
+\]
+For large \(L(b,\varepsilon)\), the right side of \eqref{eq:ratio}
+is at most \(\log^{1+c}y_j\). The modulus \(P_j\) meets the
+prime-power condition of Lemma~\ref{lem:circle}: previous retained
+primes occur once and are below \(y_j\), and every exact prime power
+of \(b\) is below \(y_j\) for large \(L\). The denominator of
+\(R'=1-w(A')\) divides \(P_j\). The intervals \(J_x\) give the
+required overlap for the blocks forming \(M\). Lemma~\ref{lem:circle}
+therefore gives a nonempty subset of \(D\) with weight congruent to
+\(R'\) modulo 1. By \eqref{eq:nowrap}, \(W<R'+1\), so its weight is
+exactly \(R'\). Joining it to the disjoint set \(A'\) gives weight
+1 and proves semiperfection of \(bN'\), hence of \(bN\).
+\hfill\(\square\)
+
+\section{Finite covers and the least odd prime factor}\label{sec:finite}
+
+\noindent\textit{Proof of Theorem~\ref{thm:cover}.}
+We may assume \(0<\varepsilon\le1/4\). Set
+\(\delta=\varepsilon/100\), so that
+\((2+\varepsilon)/(1+\delta)^2>2+\varepsilon/2\), and let
+\[
+ J=\left\lceil\frac{\log 2}{\log(1+\delta)}\right\rceil+1 .
+\]
+Starting with \(L_0\ge2\), construct finite integers \(B_i\) and
+cutoffs \(L_i\) for \(0\le i\le J\). Given \(L_i\), choose
+\(B_i=\prod_{p\le L_i}p^{a_{p,i}}\) so that
+\begin{equation}\label{eq:cap}
+ \prod_{p\le L_i}(1-p^{-a_{p,i}-1})^{-1}<1+\delta .
+\end{equation}
+Take exponents nondecreasing when a prime recurs. If \(i<J\), take
+\(L_{i+1}>L_i\) larger than every \(L(e,\varepsilon/2)\) with
+\(e\mid B_i\) deficient. There are only finitely many such \(e\).
+
+Let \(n\) be weird with \(h(n)>2+\varepsilon\) and put
+\(b_i=\gcd(n,B_i)\). If \(h(b_i)\ge2\), then \(b_i\) is weird,
+as \(n\) cannot have a semiperfect divisor. Suppose all \(b_i\)
+are deficient. For \(i<J\), let \(N\) be the part of \(n\) supported
+on primes greater than \(L_{i+1}\). Truncating exponents using
+\eqref{eq:cap} gives \(h(n)\le(1+\delta)h(b_{i+1})h(N)\).
+If \(h(b_{i+1})\le(1+\delta)h(b_i)\), then
+\[
+ h(b_iN)\ge h(n)/(1+\delta)^2>2+\varepsilon/2 .
+\]
+The choice of \(L_{i+1}\) and Theorem~\ref{thm:rough} would make
+the divisor \(b_iN\) of \(n\) semiperfect. Hence
+\(h(b_{i+1})>(1+\delta)h(b_i)\) at every step. This implies
+\(h(b_J)>2\), contradicting deficiency. We have found a weird divisor
+of \(n\) among the divisors of \(B_J\). For each weird divisor of
+\(B_J\), select one of its primitive weird divisors. The resulting
+finite set is \(F_\varepsilon\).\hfill\(\square\)
+
+\medskip
+We give effective scale bounds for both a quantitative application
+and the size of the cover. Let \(Q_b\) be the largest exact prime
+power of \(b\), with \(Q_1=1\), and set \(T_0(t)=t\),
+\(T_{j+1}(t)=\exp(T_j(t))\).
+
+\begin{lemma}\label{lem:effective}
+For an absolute effective constant \(C\), a sufficient cutoff in
+Theorem~\ref{thm:rough} for \(0<\varepsilon\le1/4\) is
+\[
+ L(b,\varepsilon)=
+ \max\{\exp(CQ_b/\varepsilon),\
+ T_2(C\varepsilon^{-1}\log(2/\varepsilon))\}.
+\]
+\end{lemma}
+\begin{proof}
+Since \(h(b)<2\), the mass-loss constants in Section~\ref{sec:rough}
+are absolute. The trimming steps need \(1/\log L\ll\varepsilon\)
+with a sufficiently small implied constant, and the reserve requires
+\(y_j/\log^2y_j\gg1/c\), where \(c=\varepsilon/1000\). The old
+largest prime is at most
+\(\max(2,Q_b,C_1\log y_j(\log\log y_j)^2)\).
+If \(t=\log\log y_j\ge C_2 c^{-1}\log(2/c)\), then
+\(C_3t^2/c\le e^{ct}\). Together with \(\log y_j\ge4Q_b/c\)
+this proves the upper bound on \(W/R'\) in \eqref{eq:alpha}.
+
+All constants in the ten-subset and nine-subset estimates in
+Lemma~\ref{lem:circle} are absolute. The middle-frequency error is
+at most
+\[
+ O(y^8)\exp(-a c y^{1/5}/\log^{3+c}y)
+\]
+for an absolute \(a>0\), and the high-frequency error at a scale
+\(z\) is at most
+\(\exp(C_4z\log z-a c z^5/\log^{1+c}y)\).
+The empty-subset bound in the proof requires
+\((2^{y_s/\log^2 y_s}-1)/\log^{1+c}y\gg y_s\log y_s\).
+The stated cutoff gives all these bounds with the required margins
+at \(y>L/2\) upon increasing \(C\).
+\end{proof}
+
+\begin{corollary}\label{cor:odd}
+Let \(y\) be the least odd prime factor of a weird integer \(n\).
+For all sufficiently large \(y\),
+\[
+ h(n)-2\ll \frac{\log\log\log y}{\log\log y}.
+\]
+\end{corollary}
+\begin{proof}
+Write \(n=2^km\) with \(m\) odd. Given \(0<\varepsilon\le1/4\),
+take \(100/\varepsilon\le2^u<200/\varepsilon\) and set
+\(b=2^{\min(k,u)}\). Then \(h(2^k)/h(b)\le1+\varepsilon/100\).
+Thus \(h(n)>2+\varepsilon\) would give
+\(h(bm)>2+\varepsilon/2\). The integer \(b\) is deficient and
+\(Q_b\le200/\varepsilon\). By Lemma~\ref{lem:effective}, if
+\[
+ y>T_2(C\varepsilon^{-1}\log(2/\varepsilon)),
+\]
+then \(bm\mid n\) would be semiperfect. For \(y\) large, taking
+\(\varepsilon\) to be a sufficiently large absolute constant times
+\((\log\log\log y)/\log\log y\) proves the result.
+\end{proof}
+
+For an effective size bound in Theorem~\ref{thm:cover}, begin with
+\(L_0=T_2(C\varepsilon^{-1}\log(2/\varepsilon))\). For each
+\(p\le L_i\) take the least exponent \(a\) with
+\(p^a\ge L_i^2/\delta\). Then \(p^a\le L_i^3/\delta\), and
+\(\sum_{p\le L_i}p^{-a-1}\le\delta/L_i\) gives \eqref{eq:cap}.
+Each \(e\mid B_i\) satisfies \(Q_e\le L_i^3/\delta\). By
+Lemma~\ref{lem:effective} the choices \(L_{i+1}=\exp(L_i^4)\)
+suffice for the construction when \(C\) is large. Since
+\(\log B_J\le L_J\log(L_J^3/\delta)\le L_J^2\), every member of
+the cover can be taken at most
+\[
+ T_{2J+4}\bigl(C\varepsilon^{-1}\log(2/\varepsilon)\bigr).
+\]
+The height is \(O(1/\varepsilon)\).
+
+\appendix
+\section{Scope of the auxiliary-modulus condition}\label{sec:example}
+
+In \cite[Theorem~4, pp.~5--6]{L}, Larsen allows an auxiliary set
+\(\mathcal B\) of divisors of \((y^2)!\), coprime to the block
+primes, and removes a subset \(E\) containing its elements below
+\(y^2\). The Fourier argument there controls the product of the
+block primes. The example below shows why control of the auxiliary
+part of the least common multiple is necessary. The example concerns
+that general auxiliary-set statement. The restricted estimate proved
+here supplies the arithmetic application in this paper, including the
+rough-number conclusion of \cite[Theorem~1]{L} when \(b=1\).
+
+Take \(y=2^{2j}\) with \(j\to\infty\) and fill all dyadic blocks from
+\(y\) through \(y^{3/2}/2\) with primes. Let \(M\) be their product
+and put
+\[
+ B_0=2^{v_2((y^2)!)},\qquad \mathcal B=\{1,B_0\},\qquad E=\{1\}.
+\]
+Every auxiliary denominator divides the required factorial,
+\(B_0>y^2\), and the scale intervals overlap. The set of remaining
+denominators and its least common multiple are
+\[
+ D=\{u:1<u\mid M\}\ \cup\ \{B_0u:u\mid M\},\qquad m=B_0M .
+\]
+Fix the target \(r=1/4\) and Larsen's parameters \(\beta=1\),
+\(\epsilon=1/10\). Its denominator divides \(m\). Mertens' formula
+gives \(h(M)=\prod_{y\le p<y^{3/2}}(1+1/p)\to3/2\), hence
+\(w(D)/r=4(h(M)-1+h(M)/B_0)\to2\). The first block has
+\(\gg y/\log y\) primes by the prime number theorem. For each
+\(h\in[y/2,y^8]\) all but \(O(y^{2/3})\) of those primes have
+\(\dist(h,q\Z)>y^{2/3}\), as in Lemma~\ref{lem:circle}. They
+contribute \(\gg y^{1/3}/\log y>y^{1/4}\) to \(S(h)\), verifying
+the intermediate-frequency hypothesis of \cite{L}.
+
+For any subset of \(D\), multiply its weight by \(m\) and reduce
+modulo \(B_0\). The denominators \(u\mid M\) contribute zero, and
+the \(B_0u\) column contributes a nonnegative integer at most
+\(\sigma(M)\). Here \(\log\sigma(M)=O(y^{3/2}\log y)\) whereas
+\(\log B_0\gg y^2\). Since \(M\) is odd, the required residue
+\(B_0M/4\bmod B_0\) is \(B_0/4\) or \(3B_0/4\). These residues
+are unavailable for large \(y\), so no subset has weight congruent
+to this fixed target. In Lemma~\ref{lem:circle}, the bounded
+prime-power components of \(P\) enter precisely in
+\eqref{eq:fullmod}, where they are incorporated into the full modulus.
+
+\begin{thebibliography}{9}
+\bibitem{BE}
+S.~J. Benkoski and P.~Erd\H{o}s,
+\emph{On weird and pseudoperfect numbers},
+Mathematics of Computation \textbf{28} (1974), no.~126, 617--623.
+\href{https://doi.org/10.1090/S0025-5718-1974-0347726-9}{doi:10.1090/S0025-5718-1974-0347726-9}.
+\bibitem{E470}
+T.~F. Bloom, \emph{Erd\H{o}s Problem \#470}, part~(ii).
+\url{https://www.erdosproblems.com/470}.
+\bibitem{L}
+D.~Larsen, \emph{Sufficiently abundant numbers are pseudoperfect},
+nine-page manuscript, version of 1 February 2026, Theorems~1 and~4.
+\href{https://github.com/Larsen-Daniel/Erdos-318/blob/39139e2b/318.pdf}{Author's manuscript, revision 39139e2b}.
+\end{thebibliography}
+\end{document}
+

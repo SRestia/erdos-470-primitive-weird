@@ -32,3 +32,5 @@ The second check proves primitive weirdness for every prime in the specified int
 ## Primitive weird numbers with two distinct odd prime factors
 
 For a primitive weird number $2^k p^a q^b$ with odd primes $p<q$, only seven pairs $(a,b)$ are possible. Both exponents are at most three. Within this class, any example having an odd cube divisor must have $k\geq20$. The proof gives exhaustive bounds on the candidates for each fixed $k$. [Proof and exclusions](three-prime-multiplicity-cutoff.md) · [Subset-sum witness checks](check_three_prime_cube_cutoff.py)
+
+For any fixed number of distinct odd prime factors, a quantitative separation argument bounds all odd exponents independently of $k$. A separate construction derives the original conjecture from a local upper bound on large gaps between consecutive primes near infinitely many prescribed powers of two. The required local gap estimate remains open. [Fixed exponent patterns](fixed-odd-exponent-pattern-reduction.md) · [Precise prime-gap target](one-sided-prime-gap-target.md)
