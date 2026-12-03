@@ -1,0 +1,9 @@
+formal-conjectures 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+mathlib 0df444a360eaa60ab8c11dca51a86af692955474
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+8e1d010cc01bc92ec86897e28de2f76a377dc00d4a84e83a2e9daae4f4dec9d9  PrimitiveWeirdGap.lean
+086c43f018c7c8712646e79405e72d9f5d61e33f70965bdc64f2de9ad01e0cac  PrimitiveWeird138.lean
+'Erdos470.Gap.primitive_of_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos470.Gap.Explicit.primitiveWeird_of_mem_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos470.Gap.Explicit.primitiveWeird_138' depends on axioms: [propext, Classical.choice, Quot.sound]
+Both files checked successfully.

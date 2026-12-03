@@ -1,6 +1,6 @@
 # Primitive weird numbers and Erdős problem 470(ii)
 
-A weird number is abundant and cannot be written as a sum of distinct proper divisors. It is primitive when every proper divisor fails to be weird. Erdős problem 470(ii) asks whether infinitely many primitive weird numbers exist. This repository records a finite population theorem and a Lean criterion that would suffice to prove infinitude.
+A weird number is abundant and cannot be written as a sum of distinct proper divisors. It is primitive when every proper divisor fails to be weird. Erdős problem 470(ii) asks whether infinitely many primitive weird numbers exist. This repository proves a finite population theorem and an equivalent formulation of the infinitude question.
 
 ## A family of 138-digit primitive weird numbers
 
@@ -14,7 +14,7 @@ python -I -S verify_884_six_prime_population.py
 
 ## A quantitative route to the original conjecture
 
-For each weird $n$, some primitive weird divisor $d$ satisfies $1\le d(\sigma(n)/n-2)$. The proof takes the least weird divisor, uses monotonicity of the abundancy index under divisibility, and uses the integrality of $\sigma(d)-2d$. In particular, unboundedly close approximation to 2 from above by the indices of weird numbers would imply the exact infinitude statement. The existence of such approximations is open.
+There are infinitely many primitive weird numbers if and only if, for every natural $N$, some weird $n$ has $\sigma(n)/n<2+1/(N+1)$. Both implications have quantitative proofs. Every weird $n$ has a primitive weird divisor $d$ satisfying $1\le d(\sigma(n)/n-2)$. Conversely, every primitive weird integer whose index is at least $2+1/(N+1)$ divides $(2(N+1))!$. The existence of arbitrarily close approximations remains open.
 
 [Lean source using the official definition](PrimitiveAbundancyGap.lean) · [Erdős problem 470(ii)](https://lefttosolve.com/p/Erdos470.erdos_470.parts.ii)
 
@@ -24,6 +24,7 @@ To reproduce the Lean check, use the formal-conjectures checkout pinned at `9097
 lake exe cache get
 lake build '+FormalConjectures.ErdosProblems.«470»'
 lake env lean /absolute/path/to/PrimitiveAbundancyGap.lean
+lake env bash /absolute/path/to/check_884_lean.sh
 ```
 
-The two printed declarations depend on the three standard axioms. The published research notes include the original sources and credit for the earlier core and prime-extension method. This work is open for independent mathematical review.
+The second check proves primitive weirdness for every prime in the specified interval and verifies an explicit 138-digit instance. The four declarations printed by the first check and the three printed by the second use only `propext`, `Classical.choice`, and `Quot.sound`. The numerical lower bound on the number of such primes uses the cited prime-counting inequality and the Python certificate. [Finite-family Lean receipt](884-lean-receipt.txt)

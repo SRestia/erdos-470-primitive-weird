@@ -35,6 +35,8 @@ Deleting \(r\) leaves the deficient integer \(m\). For a prime power \(\ell^v\pa
 
 Both \(mL\) and \(mH\) have 138 decimal digits. The number of prime choices is \(\pi(H)-\pi(L-1)\). Write \(f_c(x)=x(1/\log x+1/\log^2x+c/\log^3x)\). At our endpoints, Dusart's Theorem 6.9, equation (6.7), gives the lower bound \(f_2(H)-f_{2.334}(L-1)\). The checker rounds logarithms outward using rational intervals, then takes the ceiling of the resulting lower bound. This yields the integer in the opening paragraph. Distinct \(r\) yield distinct products. [Dusart's explicit prime-counting inequalities](https://arxiv.org/pdf/1002.0442#page=9)
 
+One explicit member uses \(r=53995503\cdot 2^{200}+1\). Modular exponentiation gives \(11^{(r-1)/2}\equiv-1\bmod r\). For every prime divisor of \(r\), the order of 11 is divisible by \(2^{200}\), which exceeds \(\sqrt r\). Thus \(r\) is prime. The checker verifies the gap inequalities directly for this \(r\) and displays the 138-digit product.
+
 ## Exhausting four prime factors
 
 The search fixes squarefree \(Q\), all of whose primes exceed 68, and \(1\le j(Q)=442Q-441\sigma(Q)\le39\). For \(\omega(Q)\ge2\), one has \(j(Q)\equiv2\pmod4\) and \(j(Q)\equiv Q\pmod{441}\). In particular only \(2,10,22,26,34,38\) can occur. The latter congruence also gives an immediate exclusion of \(j=14\) with any number of appended primes.
@@ -80,6 +82,15 @@ To repeat the entire search through four primes and recover the six-prime extens
 ~~~~sh
 python -m pip install python-flint==0.9.0
 python classify_884_four_primes.py
+~~~~
+
+The Lean development proves the gap criterion, the implication for **every** prime in the displayed interval, and primitive weirdness of the explicit 138-digit instance. Its conclusion uses the upstream definition `Erdos470.PrimitiveWeird`. The certificate evaluates Lucas primality tests by binary powering in the kernel. The standard-library Python checker supplies the numerical population bound using Dusart. [General gap criterion](PrimitiveWeirdGap.lean) · [Interval theorem and explicit instance](PrimitiveWeird138.lean) · [Lean receipt](884-lean-receipt.txt)
+
+From the root of a formal-conjectures checkout at commit `9097e2f90e66d2f6244209cb1c07f7120d17ec53`, with its pinned dependencies prepared, run the following commands. All three theorems depend on `propext`, `Classical.choice`, and `Quot.sound`.
+
+~~~~sh
+lake build +FormalConjectures.ErdosProblems.«470»
+lake env bash /absolute/path/to/check_884_lean.sh
 ~~~~
 
 Benkoski and Erdős posed the primitive-weird infinitude problem. The prior project handoff attributes the \(884\) seed with \(617,1627,32119\) and its four-prime extension in the last table row to Claude's independent search. The previous project work supplied the divisor-gap construction, the two-prime factorization identity and the reusable rational counting checker by the name of `check_fixed_core_population.py`. This investigation supplies the exhaustive four-prime classification, the six-prime core, its prime certificates, the 138-digit count, and the three stated exclusions. The remaining infinitude problem would follow from an unbounded sequence of eligible \(Q\), whose existence these computations leave open.
