@@ -99,3 +99,39 @@ Use the terminal-chain argument of the first section with the earlier primes now
 To check primitivity in the reverse implication, put \(n=2^krpq\). Removing any odd prime \(\ell\) leaves a deficient divisor since \(\Delta<2n/\ell\). Removing a factor of two leaves a deficient divisor since \(\Delta<(r+1)(p+1)(q+1)\). Both facts follow directly from multiplicativity and \(\Delta<p<q\). Every smaller divisor divides one of these maximal proper divisors. Finally \(p/D\asymp1/s=o(1)\), giving uniqueness of the integer \(q\).
 
 Interchanging \(p,q\) in the necessary argument shows that if \(\Delta\ge q\), **both** \(p\) and \(q\) must be within \(s\) of multiples of \(r\). For fixed \(r\), on any interval \([cB,CB]\) with \(0<c<C\), the exceptional locations lie in \(O(B/r+1)\) intervals of length \(2s\). Their total length is \(O(M)\), and Brun–Titchmarsh bounds their prime count by \(O(M/\log s)\). If \(s=M^{\eta+o(1)}\) for fixed \(0<\eta<1\), their proportion among the primes in this macroscopic interval tends to zero. Controlling how often the unique candidate in (3), or the doubly restricted candidates outside (3), are actually prime remains open.
+
+In fact only four exceptional residue classes can allow \(\Delta\) as large as \(V\). For either \(v=p\) or \(v=q\), let \(e=\operatorname{dist}(v,r\mathbb Z)\). If \(e\ge3\), set \(j=1\) when \(e\ge s\), and \(j=\lceil s/e\rceil\) otherwise. Then \(\operatorname{dist}(jv,r\mathbb Z)\ge s\) for large \(M\), since in the second case \(s\le je<2s=o(r)\). Now \(j\le s/3+1\), hence \((j+1)v\le(2/3+o(1))V\). Repeating the previous interval construction with \(E\) and \(jv+E\), followed by the translates \(hv\) for \(0\le h\le M-j\), gives the whole interval \([jv,V+(M-j)v]\). The terminal-chain argument with central loss \(jv\) yields
+\[
+             \Delta<jv\le(2/3+o(1))V.                       \tag{4}
+\]
+For \(\Delta\ge V\), both primes must therefore belong to the four residue classes \(\pm1,\pm2\bmod r\).
+
+If \(1\ll g=q-p=o(r)\), then \(\max(\operatorname{dist}(p,r\mathbb Z),\operatorname{dist}(q,r\mathbb Z))\ge g/2\). Using that prime as \(v\) gives \(\Delta\ll B(1+s/g)\). For fixed \(r,p\) with \(g\ge U\to\infty\) in this range, the interval for \(q\) has length \(O(1/s+1/U)=o(1)\), irrespective of the residues.
+
+Even a bounded separation leaves no wider alternative. If \(q-p=o(r)\) and both distances are at most two, the nearest multiple \(a r\) is the same. Two distinct odd primes larger than \(r\) can then only be \(ar-1,ar+1\) or \(ar-2,ar+2\), since both offsets have the same parity and the multiple itself is composite. In the first case \(\Delta\bmod r=0\), in the second it is \(3s\le M\). Indeed \(\Delta\equiv-s(p+1)(q+1)\bmod r\). All multiples \(rz\) with \(0\le z\le Mp\) are sums of proper divisors of the full product: binary multiples of \(r\) supply \(z=0,\ldots,M\); equal binary coefficients on \(p,q\) add \(2a\) to \(z\) per unit since \(p+q=2ar\); and binary multiples of \(rp\) add \(p\) per unit. The first two sets fill \([0,M(2a+1)]\) as \(2a\le M+1\), and that interval has width at least \(p-1\) since \(r=M+o(M)\). These three sets of divisors are disjoint. A separate binary sum from \(1,2,\ldots,2^k\) supplies \(\Delta\bmod r\). Whenever the product is abundant, \(\Delta/r=o(Mp)\) follows from \(p,q=(2+o(1))B\) in the exact abundance formula. Thus each such abundance is represented. Combining this fact with (4), every primitive weird candidate with \(q-p=o(r)\), including gaps two and four, has \(0<\Delta<D\) for all large \(M\) and hence \(q=\lceil A/D\rceil-1\).
+
+## Moving the center does produce genuine prime pairs
+
+For every sufficiently large \(k\), set \(Y=M^{4/5}\), \(X=M^2/Y\). For a prime \(r=M+s\) with \(Y\le s\le2Y\), use \(B=M(r+1)/s\) and the prime intervals
+\[
+ I_-(s)=[2B-0.5\sqrt B,\,2B-0.4\sqrt B],\qquad
+ I_+(s)=[2B+0.1\sqrt B,\,2B+0.2\sqrt B].
+\]
+For all but \(o(Y/\log M)\) integers \(s\), both intervals contain \(\gg\sqrt X/\log X\) primes. For **every** prime \(r\) in the indicated range, every pair \(p\in I_-(s),q\in I_+(s)\) of primes produces an abundant semiperfect \(2^krpq\). There are \(\gg M^2/\log^3 M\) distinct such semiperfect integers per \(k\). This family shows explicitly why prime gaps cease to be the obstruction after this change of core.
+
+For existence of prime hits alone, \(B\asymp X\), and the absolute derivative of either window midpoint with respect to \(s\) is \(\asymp X/Y\). A prime-free window lies in a gap of length \(g\gg\sqrt X\). Järviniemi's Theorem 1.2 bounds the total length of gaps above the \(X^{0.45}\) threshold in this range by \(O_\varepsilon(X^{0.63+\varepsilon})\), by a bounded dyadic subdivision. Thus there are \(O_\varepsilon(X^{0.13+\varepsilon})\) possible gaps of the required length. The preimage of each gap contains \(O(1+Yg/X)\) integer parameters. In either window the number of failed parameters is
+\[
+ O_\varepsilon\!\left(X^{0.13+\varepsilon}+Y X^{-0.37+\varepsilon}\right)
+       =o(Y/\log M).
+\]
+[Järviniemi, Theorem 1.2](https://arxiv.org/abs/2212.10965)
+
+For the stronger count of primes, fix \(\theta=0.49\). Near \(X\), the prime number theorem on \((y,y+y^\theta]\) with fixed relative error \(1/2\) fails on a set of Lebesgue measure \(O(X^{1-\rho})\) for some \(\rho>0\). This follows by monotonicity of the exceptional exponent and the bound at \(1/6+\epsilon\) for a small fixed \(\epsilon>0\). Prime powers of exponent at least two have total von Mangoldt weight \(O((\log X)^2)\) per such interval, since their spacing at each fixed exponent is \(\gg\sqrt X\). [Gafni–Tao, Definition 1.1 and Lemma 1.1(i)](https://arxiv.org/html/2505.24017v1)
+
+Write \(I\) for either window. If \(I\) contains fewer than \(c|I|/\log X\) primes, at least a fixed positive fraction of \(I\) is exceptional, for sufficiently small absolute \(c>0\). Indeed, restrict \(y\) to points for which \((y,y+y^\theta]\subset I\), removing \(O(X^\theta)=o(|I|)\) of its length. On every nonexceptional \(y\) the prime sum weighted by \(\log p\) is \(\gg X^\theta\). But the integral of these prime sums over the restricted \(y\)'s is at most \(O(X^\theta\log X)\) times the number of primes in \(I\). The centers of successive integer windows are separated by \(\gg X/Y\), so each real \(y\) belongs to \(O(1+Y/\sqrt X)\) windows. If \(K\) windows fail the count, then \(K\sqrt X\ll(1+Y/\sqrt X)X^{1-\rho}\). Since \(Y/\sqrt X\to\infty\), this yields \(K=O(YX^{-\rho})=o(Y/\log M)\).
+
+It remains to check the actual divisor sums. For any admissible \(s\), write \(p=2B-a\sqrt B\) and \(q=2B+b\sqrt B\) in the indicated windows. Direct expansion gives
+\[
+ \Delta=s\bigl(B+(a-b)B^{3/2}+abB\bigr)>V
+\]
+for large \(M\), since \(a-b\ge0.2\) and \(V=sB\). The separation \(q-p\asymp\sqrt X\) tends to infinity and is \(o(r)\), so at least one distance to \(r\mathbb Z\) exceeds two. Inequality (4) excludes weirdness for every pair, and the positive abundance gives semiperfection. The prime number theorem on the full \(r\)-interval of length \(M^{4/5}\) supplies \(\asymp Y/\log M\) primes. Multiplying by the two lower counts proves the population claim since \(YX=M^2\); unique factorization distinguishes all triples.
