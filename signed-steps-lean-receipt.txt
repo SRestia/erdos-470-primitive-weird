@@ -1,0 +1,18 @@
+formal-conjectures 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+mathlib 0df444a360eaa60ab8c11dca51a86af692955474
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+1736f9621cc7eb466dc80a1ea90aff0406f2199b1991de08e651105bb64eff3a  BadRun.lean
+e46265adb23e7f8db2e2be975799b616cce5cd5d6a30b16d397d7c7e7d438333  CubicBarrier.lean
+'GoldWeird.cubic_of_bad_run' depends on axioms: [propext, Classical.choice, Quot.sound]
+555f3a2e18621a66c7afb0e3b93c4cd7eb06d627d8181d44dafcd26c61dcbe03  WeirdBridge.lean
+43749eb26b319c05ad59a1ab8304da9e80690b26568dd1eb1e2dfcfc6b66f30d  SignedRunGrowth.lean
+'GoldWeird.quotient_product_of_bad_run' depends on axioms: [propext, Classical.choice, Quot.sound]
+fb1215ceb8cb79c9017000945f3928a4bcb605c4f032d1ac180fd76e8311aa8a  NativeSignedRun.lean
+'GoldWeird.QuotientBound.weird_quotient_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+8845dea4fff1eb4e0443b9493dd1c590c5885d817625b1a419dcaf6f75a9559d  SignedRunCongruence.lean
+'GoldWeird.small_step_divisibility' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoldWeird.quotient_lt_signed_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoldWeird.quotient_product_of_bad_run' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoldWeird.QuotientBound.weird_quotient_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GoldWeird.small_step_divisibility' depends on axioms: [propext, Classical.choice, Quot.sound]
+All six signed-step modules checked from source.

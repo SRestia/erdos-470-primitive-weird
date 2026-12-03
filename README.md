@@ -38,3 +38,15 @@ For any fixed number of distinct odd prime factors, a quantitative separation ar
 For every sufficiently large $k$, let $M=2^{k+1}-1$. At least a constant times $M/\log^2 M$ distinct pairs in the divisor-sum windows have a prime first entry and an odd squarefree second entry with at most two prime factors. This unconditional estimate uses the short-interval sieves of Harman, Iwaniec and Li. Infinitude would follow if the second entry could be taken prime for infinitely many $k$. [Sieve argument and balanced Goldbach criterion](unconditional-prime-semiprime-windows.md)
 
 One can also prescribe **every even sum** in a short interval near $4M$: there are then many prime first entries whose partners avoid all prime factors up to a growing cutoff. A separate argument determines how narrow the final prime interval can become when a third odd prime is available to move the center. [Prescribed sums](prescribed-goldbach-sums.md) · [Moving deficient cores](moving-core-terminal-window.md)
+
+For weird $2^k p q$ with positive quotient $T=\lfloor(\sigma(2^kpq)-2^{k+1}pq)/q\rfloor$, the smallest possible absolute signed step in the sequence of missing residues is five. All cases of equality reduce to a single pair of explicit prime conditions. Writing $M=2^{k+1}-1$, the number of coprime odd integer candidates with absolute step at most $Y$ has order $Y^2$ for $M\ge64(Y+2)^3$; the number of actual prime pairs is $O(Y^2/\log^2(2Y))$. [Proof and exact classification](bounded-signed-steps.md)
+
+Run the exact classification from this repository and the Lean check from the pinned formal-conjectures checkout above.
+
+~~~sh
+python -I -S check_bounded_signed_steps.py
+# From the formal-conjectures checkout
+lake env bash /absolute/path/to/check_signed_steps_lean.sh
+~~~
+
+The Lean files establish the signed quotient bound, its consequence for the native weird-number predicate, and divisibility by the slope plus one. The small-step classification uses the Python certificate. The counting estimates have written proofs. [Lean build receipt](signed-steps-lean-receipt.txt)
