@@ -28,3 +28,7 @@ lake env bash /absolute/path/to/check_884_lean.sh
 ```
 
 The second check proves primitive weirdness for every prime in the specified interval and verifies an explicit 138-digit instance. The four declarations printed by the first check and the three printed by the second use only `propext`, `Classical.choice`, and `Quot.sound`. The numerical lower bound on the number of such primes uses the cited prime-counting inequality and the Python certificate. [Finite-family Lean receipt](884-lean-receipt.txt)
+
+## Primitive weird numbers with two distinct odd prime factors
+
+For a primitive weird number $2^k p^a q^b$ with odd primes $p<q$, only seven pairs $(a,b)$ are possible. Both exponents are at most three. Within this class, any example having an odd cube divisor must have $k\geq20$. The proof gives exhaustive bounds on the candidates for each fixed $k$. [Proof and exclusions](three-prime-multiplicity-cutoff.md) · [Subset-sum witness checks](check_three_prime_cube_cutoff.py)
